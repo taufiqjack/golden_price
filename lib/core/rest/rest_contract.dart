@@ -31,13 +31,23 @@ class RestContract {
     return await _dio.get(goldPrice);
   }
 
+  /// Daily price history of one weight; the API pages it, so ask for all.
+  Future<Response> goldenPriceHistory(num weight) async {
+    return await _dio.get(
+      goldHistory,
+      queryParameters: {'weight': weight, 'length': 1000},
+    );
+  }
+
   Future<Response> getCurrUSID(date) async {
     return await _dio2.get('$currency$date$usd');
   }
 
-  Future<Response> getIhsgChart(String range, String interval) async {
+  /// Yahoo Finance v8 chart of [chart] (e.g. [ihsgChart], [usdIdrChart]).
+  Future<Response> getYahooChart(
+      String chart, String range, String interval) async {
     return await _dio4.get(
-      ihsgChart,
+      chart,
       queryParameters: {'range': range, 'interval': interval},
     );
   }

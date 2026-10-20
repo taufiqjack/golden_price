@@ -45,6 +45,7 @@ jobs:
           echo DOMAIN="${{ secrets.DOMAIN }}" > .env
           echo DOMAIN_CURR="${{ secrets.DOMAIN_CURR }}" >> .env
           echo DOMAIN_IDX="${{ secrets.DOMAIN_IDX }}" >> .env
+          echo DOMAIN_YAHOO="${{ secrets.DOMAIN_YAHOO }}" >> .env
           echo RELEASE_STORE_PATH=app/golden-keystore.jks >> .env
           echo RELEASE_STORE_PASSWORD="${{ secrets.RELEASE_STORE_PASSWORD }}" >> .env
           echo RELEASE_KEY_ALIAS="${{ secrets.RELEASE_KEY_ALIAS }}" >> .env

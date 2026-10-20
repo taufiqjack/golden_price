@@ -66,7 +66,7 @@ class RestConfigIDX {
 
 class RestConfigYahoo {
   static BaseOptions options() => BaseOptions(
-        baseUrl: yahooBaseUrl,
+        baseUrl: envUrl(baseURLYahoo),
         // Yahoo rejects requests without a browser-like user agent.
         headers: {'User-Agent': 'Mozilla/5.0'},
         connectTimeout: const Duration(seconds: 30),

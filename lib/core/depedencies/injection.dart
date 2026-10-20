@@ -3,10 +3,12 @@ import 'package:alice_dio/alice_dio_adapter.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
+import 'package:golden_price/core/bloc/cubits/gold_history_cubit/gold_history_cubit.dart';
 import 'package:golden_price/core/bloc/cubits/currency_cubit/currency_cubit.dart';
 import 'package:golden_price/core/bloc/cubits/golden_cubit/gold_price_cubit.dart';
 import 'package:golden_price/core/bloc/cubits/ihsg_cubit/ihsg_cubit.dart';
 import 'package:golden_price/core/bloc/cubits/saham_top7_cubit/saham_top7_cubit.dart';
+import 'package:golden_price/core/bloc/cubits/usd_idr_cubit/usd_idr_cubit.dart';
 import 'package:golden_price/core/rest/network_interceptor.dart';
 import 'package:golden_price/core/rest/rest_config.dart';
 import 'package:golden_price/core/rest/rest_contract.dart';
@@ -89,5 +91,7 @@ class Injection {
     locator.registerSingleton<CurrencyCubit>(CurrencyCubit());
     locator.registerSingleton<SahamTop7Cubit>(SahamTop7Cubit());
     locator.registerSingleton<IhsgCubit>(IhsgCubit());
+    locator.registerSingleton<GoldHistoryCubit>(GoldHistoryCubit());
+    locator.registerSingleton<UsdIdrCubit>(UsdIdrCubit());
   }
 }

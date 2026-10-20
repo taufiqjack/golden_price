@@ -6,10 +6,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:golden_price/core/bloc/cubits/gold_history_cubit/gold_history_cubit.dart';
 import 'package:golden_price/core/bloc/cubits/currency_cubit/currency_cubit.dart';
 import 'package:golden_price/core/bloc/cubits/golden_cubit/gold_price_cubit.dart';
 import 'package:golden_price/core/bloc/cubits/ihsg_cubit/ihsg_cubit.dart';
 import 'package:golden_price/core/bloc/cubits/saham_top7_cubit/saham_top7_cubit.dart';
+import 'package:golden_price/core/bloc/cubits/usd_idr_cubit/usd_idr_cubit.dart';
 import 'package:golden_price/core/constants/color_customs.dart';
 import 'package:golden_price/core/constants/cons.dart';
 import 'package:golden_price/core/depedencies/injection.dart';
@@ -64,6 +66,12 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => locator<IhsgCubit>(),
+        ),
+        BlocProvider(
+          create: (context) => locator<GoldHistoryCubit>(),
+        ),
+        BlocProvider(
+          create: (context) => locator<UsdIdrCubit>(),
         ),
       ],
       child: ValueListenableBuilder<ThemeMode>(
