@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
+import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:gal/gal.dart';
@@ -544,4 +545,50 @@ class StoryRow {
     required this.value,
     this.caption,
   });
+}
+
+/// Line chart filling a [StoryPanel.custom]; [values] are in time order.
+class StoryChart extends StatelessWidget {
+  final List<double> values;
+  final Color color;
+
+  const StoryChart({super.key, required this.values, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    if (values.length < 2) return const SizedBox.shrink();
+    return LineChart(
+      LineChartData(
+        gridData: const FlGridData(show: false),
+        titlesData: const FlTitlesData(show: false),
+        borderData: FlBorderData(show: false),
+        lineTouchData: const LineTouchData(enabled: false),
+        lineBarsData: [
+          LineChartBarData(
+            spots: [
+              for (var i = 0; i < values.length; i++)
+                FlSpot(i.toDouble(), values[i]),
+            ],
+            isCurved: true,
+            preventCurveOverShooting: true,
+            color: color,
+            barWidth: 2.5,
+            dotData: const FlDotData(show: false),
+            belowBarData: BarAreaData(
+              show: true,
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  color.withValues(alpha: 0.3),
+                  color.withValues(alpha: 0),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+      duration: Duration.zero,
+    );
+  }
 }

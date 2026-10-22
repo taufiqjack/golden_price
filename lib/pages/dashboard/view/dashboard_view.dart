@@ -286,7 +286,15 @@ class DashboardView extends StatefulWidget {
           footer: _buildUsdIdrChart(c),
           onShare: currency?.usd?.idr == null
               ? null
-              : () => showCurrencyShareSheet(context, currency: currency!),
+              : () {
+                  final chart = context.read<UsdIdrCubit>().state;
+                  showCurrencyShareSheet(
+                    context,
+                    currency: currency!,
+                    chart: chart.data,
+                    range: chart.range,
+                  );
+                },
         ),
       ),
     );

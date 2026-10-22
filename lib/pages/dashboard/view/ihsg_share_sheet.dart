@@ -1,5 +1,4 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
-import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:golden_price/core/constants/color_customs.dart';
 import 'package:golden_price/core/extensions/money_extension.dart';
@@ -66,56 +65,14 @@ class _IhsgStory extends StatelessWidget {
           const SizedBox(height: 32),
           Expanded(
             child: StoryPanel.custom(
-              child: _StoryChart(points: data.points, color: color),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _StoryChart extends StatelessWidget {
-  final List<IhsgPoint> points;
-  final Color color;
-
-  const _StoryChart({required this.points, required this.color});
-
-  @override
-  Widget build(BuildContext context) {
-    if (points.length < 2) return const SizedBox.shrink();
-    return LineChart(
-      LineChartData(
-        gridData: const FlGridData(show: false),
-        titlesData: const FlTitlesData(show: false),
-        borderData: FlBorderData(show: false),
-        lineTouchData: const LineTouchData(enabled: false),
-        lineBarsData: [
-          LineChartBarData(
-            spots: [
-              for (var i = 0; i < points.length; i++)
-                FlSpot(i.toDouble(), points[i].close),
-            ],
-            isCurved: true,
-            preventCurveOverShooting: true,
-            color: color,
-            barWidth: 2.5,
-            dotData: const FlDotData(show: false),
-            belowBarData: BarAreaData(
-              show: true,
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  color.withValues(alpha: 0.3),
-                  color.withValues(alpha: 0),
-                ],
+              child: StoryChart(
+                values: [for (final p in data.points) p.close],
+                color: color,
               ),
             ),
           ),
         ],
       ),
-      duration: Duration.zero,
     );
   }
 }
