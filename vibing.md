@@ -19,3 +19,7 @@
 10. implement dashboard_view in usd/idr with the graphic
 
 11. change _buildUsdIdrChart to small in _buildHeader existeing usd/idr
+
+12. change share usd/idr include graphic
+
+13. graphic currency to small & kurs lainnya change to smal gridview
