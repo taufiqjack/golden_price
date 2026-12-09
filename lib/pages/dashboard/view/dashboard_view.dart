@@ -26,6 +26,7 @@ import 'package:golden_price/core/models/gold_model/gold_history_model.dart';
 import 'package:golden_price/core/models/idx_top7_model/idx_top7_model.dart';
 import 'package:golden_price/core/models/ihsg_model/ihsg_model.dart';
 import 'package:golden_price/pages/dashboard/controller/dashboard_controller.dart';
+import 'package:golden_price/pages/dashboard/view/currency_converter.dart';
 import 'package:golden_price/pages/dashboard/view/currency_share_sheet.dart';
 import 'package:golden_price/pages/dashboard/view/gold_share_sheet.dart';
 import 'package:golden_price/pages/dashboard/view/ihsg_share_sheet.dart';
@@ -74,6 +75,10 @@ class DashboardView extends StatefulWidget {
                 children: [
                   _buildHeader(c, context),
                   const SizedBox(height: 24),
+                  // Brings its own bottom gap, so nothing is left when hidden.
+                  const CurrencyConverterCard(
+                    margin: EdgeInsets.fromLTRB(_gutter, 0, _gutter, 24),
+                  ),
                   _buildIhsgChart(c),
                   const SizedBox(height: 24),
                   _buildSectionTitle(c, 'Saham Teratas', trailing: 'IDX'),
@@ -208,8 +213,20 @@ class DashboardView extends StatefulWidget {
                     if (goldPrice != null && antam != null)
                       _shareButton(
                         c,
-                        onPressed: () =>
-                            showGoldShareSheet(context, gold: goldPrice),
+                        onPressed: () {
+                          final history =
+                              context.read<GoldHistoryCubit>().state;
+                          showGoldShareSheet(
+                            context,
+                            gold: goldPrice,
+                            points: history.data?.pointsFor(
+                                  antam.materialType,
+                                  history.range,
+                                ) ??
+                                const [],
+                            range: history.range,
+                          );
+                        },
                       ),
                   ],
                 ),

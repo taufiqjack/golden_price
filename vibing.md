@@ -23,3 +23,9 @@
 12. change share usd/idr include graphic
 
 13. graphic currency to small & kurs lainnya change to smal gridview
+
+14. add feature convert usd to idr or rotate
+
+15. remove kurs lainnya in share usd/idr
+
+16. remove daftar harga emas in share emas antam, change to graphic
