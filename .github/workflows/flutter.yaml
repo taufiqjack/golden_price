@@ -20,15 +20,18 @@ jobs:
 
       # Menyiapkan Java
       - name: Setup Java
-        uses: actions/setup-java@v1
+        uses: actions/setup-java@v4
         with:
-          java-version: "21.x"
+          distribution: "temurin"
+          java-version: "21"
 
-      # Menyiapkan Flutter dengan menggunakan channel stable
+      # Versi Flutter dikunci sama dengan versi lokal supaya hasil build identik
       - name: Setup Flutter
-        uses: subosito/flutter-action@v1
+        uses: subosito/flutter-action@v2
         with:
           channel: "stable"
+          flutter-version: "3.47.8"
+          cache: true
 
       # Step yang ini digunakan yntuk men sign apk/aab supaya dapat di publish ke playstore
       # Jika tidak ingin sign apk maka bisa di comment saja 2 step ini
@@ -40,22 +43,39 @@ jobs:
 
       # .env dibaca oleh flutter_dotenv (asset) dan android/app/build.gradle (signing).
       # RELEASE_STORE_PATH relatif terhadap folder android/ (rootProject).
+      # Nilai secret dilewatkan lewat env + printf supaya karakter khusus
+      # ($, &, spasi, dll) tidak diinterpretasi oleh shell.
       - name: Create env file
+        env:
+          DOMAIN: ${{ secrets.DOMAIN }}
+          DOMAIN_CURR: ${{ secrets.DOMAIN_CURR }}
+          DOMAIN_IDX: ${{ secrets.DOMAIN_IDX }}
+          DOMAIN_YAHOO: ${{ secrets.DOMAIN_YAHOO }}
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
         run: |
-          echo DOMAIN="${{ secrets.DOMAIN }}" > .env
-          echo DOMAIN_CURR="${{ secrets.DOMAIN_CURR }}" >> .env
-          echo DOMAIN_IDX="${{ secrets.DOMAIN_IDX }}" >> .env
-          echo DOMAIN_YAHOO="${{ secrets.DOMAIN_YAHOO }}" >> .env
-          echo RELEASE_STORE_PATH=app/golden-keystore.jks >> .env
-          echo RELEASE_STORE_PASSWORD="${{ secrets.RELEASE_STORE_PASSWORD }}" >> .env
-          echo RELEASE_KEY_ALIAS="${{ secrets.RELEASE_KEY_ALIAS }}" >> .env
-          echo RELEASE_KEY_PASSWORD="${{ secrets.RELEASE_KEY_PASSWORD }}" >> .env
+          for k in DOMAIN DOMAIN_CURR DOMAIN_IDX DOMAIN_YAHOO RELEASE_STORE_PASSWORD RELEASE_KEY_ALIAS RELEASE_KEY_PASSWORD; do
+            if [ -z "${!k}" ]; then echo "::error::Secret $k is empty or missing"; exit 1; fi
+          done
+          {
+            printf 'DOMAIN=%s\n' "$DOMAIN"
+            printf 'DOMAIN_CURR=%s\n' "$DOMAIN_CURR"
+            printf 'DOMAIN_IDX=%s\n' "$DOMAIN_IDX"
+            printf 'DOMAIN_YAHOO=%s\n' "$DOMAIN_YAHOO"
+            printf 'RELEASE_STORE_PATH=%s\n' "app/golden-keystore.jks"
+            printf 'RELEASE_STORE_PASSWORD=%s\n' "$RELEASE_STORE_PASSWORD"
+            printf 'RELEASE_KEY_ALIAS=%s\n' "$RELEASE_KEY_ALIAS"
+            printf 'RELEASE_KEY_PASSWORD=%s\n' "$RELEASE_KEY_PASSWORD"
+          } > .env
 
-      # Step ini digunakan untuk mengubah versi pada pubspec.yaml sesuai dengan tag yang di push
+      # Mengubah version name sesuai tag (v1.2.3 -> 1.2.3); build number tetap dari pubspec.yaml
       - name: Replace YAML version with tag version
         run: |
-          sed -i 's/99.99.99+99/'$GIT_TAG_NAME'/g' pubspec.yaml|
-          echo "Tag used version:"$GIT_TAG_NAME
+          BUILD=$(grep -E '^version:' pubspec.yaml | sed -E 's/.*\+//')
+          VERSION="${GITHUB_REF_NAME#v}+${BUILD}"
+          sed -i -E "s/^version: .*/version: ${VERSION}/" pubspec.yaml
+          echo "Tag used version: ${VERSION}"
 
       # Step ini digunakan untuk menginstall dependency yang dibutuhkan
       - name: Pub Get Packages
