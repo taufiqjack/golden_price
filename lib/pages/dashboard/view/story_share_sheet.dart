@@ -112,8 +112,8 @@ class _StoryShareSheetState extends State<_StoryShareSheet> {
       });
 
   Future<void> _save() => _run(() async {
-        if (!await Gal.hasAccess(toAlbum: true) &&
-            !await Gal.requestAccess(toAlbum: true)) {
+        if (!await Gal.hasPermission(toAlbum: true) &&
+            !await Gal.requestPermission(toAlbum: true)) {
           if (mounted) showWarning(context, 'Izin galeri ditolak');
           return;
         }

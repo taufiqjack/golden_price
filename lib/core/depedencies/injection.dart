@@ -1,5 +1,6 @@
 import 'package:alice/alice.dart';
 import 'package:alice_dio/alice_dio_adapter.dart';
+import 'package:alice_notification/alice_notification.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
@@ -25,9 +26,8 @@ class Injection {
   late Dio _dio3;
   late Dio _dio4;
   Alice alice = Alice(
-    configuration: AliceConfiguration(
-      showNotification: true,
-    ),
+    configuration:
+        AliceConfiguration(notificationAdapter: AliceLocalNotification()),
   );
   AliceDioAdapter aliceDioAdapter = AliceDioAdapter();
   final locator = GetIt.instance;

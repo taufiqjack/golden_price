@@ -39,7 +39,9 @@ dependencies:
   share_plus: ^13.3.1
   gal: ^3.0.1
   path_provider: ^2.1.6
+  alice_notification: ^1.0.0
 
+  in_app_purchase_storekit: any
 dev_dependencies:
   flutter_test:
     sdk: flutter

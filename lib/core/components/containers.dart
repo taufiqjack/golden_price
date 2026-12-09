@@ -41,7 +41,7 @@ class ShadowedContainer extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             blurRadius: 8,
-            color: Colors.black.withOpacity(0.15),
+            color: Colors.black.withValues(alpha: 0.15),
             spreadRadius: 0,
           ),
         ],
@@ -60,7 +60,7 @@ class ShadowedContainer extends StatelessWidget {
   }
 }
 
-showConfirmationDialog({
+void showConfirmationDialog({
   required BuildContext context,
   required String message,
   String? title,
@@ -79,7 +79,7 @@ showConfirmationDialog({
       .show();
 }
 
-showErrorDialog({
+void showErrorDialog({
   required BuildContext context,
   required String message,
   String? title,
@@ -87,24 +87,24 @@ showErrorDialog({
   Alert(
       context: context,
       type: AlertType.error,
-      style: AlertStyle(descStyle: TextStyle(color: colorRed.withOpacity(0.8))),
+      style: AlertStyle(descStyle: TextStyle(color: colorRed.withValues(alpha: 0.8))),
       desc: message,
       buttons: [
         DialogButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          color: Colors.grey.shade500,
           child: Text(
             'OK',
             style: TextStyle(
                 fontSize: 18, color: Colors.white, fontWeight: FontWeight.w700),
           ),
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          color: Colors.grey.shade500,
         )
       ]).show();
 }
 
-showFailed({
+void showFailed({
   required BuildContext context,
   required String message,
   String? title,
@@ -129,7 +129,7 @@ showFailed({
       ]).show();
 }
 
-showCupertinoAlert({
+void showCupertinoAlert({
   required BuildContext context,
   required String message,
   String? title,
@@ -158,9 +158,9 @@ class LeftAlignedColumn extends StatelessWidget {
   final List<Widget> children;
 
   const LeftAlignedColumn({
-    Key? key,
+    super.key,
     required this.children,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(context) => Column(
@@ -175,9 +175,9 @@ class RightAlignedColumn extends StatelessWidget {
   final List<Widget> children;
 
   const RightAlignedColumn({
-    Key? key,
+    super.key,
     required this.children,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(context) => Column(
@@ -192,9 +192,9 @@ class LeftAlignedRow extends StatelessWidget {
   final List<Widget> children;
 
   const LeftAlignedRow({
-    Key? key,
+    super.key,
     required this.children,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(context) => Row(
@@ -208,9 +208,9 @@ class RightAlignedRow extends StatelessWidget {
   final List<Widget> children;
 
   const RightAlignedRow({
-    Key? key,
+    super.key,
     required this.children,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(context) => Row(
@@ -226,10 +226,10 @@ class CenterAlignedRow extends StatelessWidget {
   final List<Widget> children;
 
   const CenterAlignedRow({
-    Key? key,
+    super.key,
     this.crossAxisAlignment = CrossAxisAlignment.center,
     required this.children,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(context) => Row(
@@ -247,11 +247,11 @@ class SideToSideRow extends StatelessWidget {
   final Widget right;
 
   const SideToSideRow({
-    Key? key,
+    super.key,
     this.crossAxisAlignment = CrossAxisAlignment.start,
     required this.left,
     required this.right,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(context) => Row(
@@ -275,7 +275,7 @@ Widget containerBottomWithShadowTopWidget({required Widget child}) {
         BoxShadow(
           offset: const Offset(0, 1),
           blurRadius: 5.0,
-          color: Colors.black.withOpacity(0.3),
+          color: Colors.black.withValues(alpha: 0.3),
         ),
       ],
     ),
@@ -295,7 +295,7 @@ Widget containerTopWithShadowBottomWidget({required Widget child}) {
         BoxShadow(
           offset: const Offset(0, 1),
           blurRadius: 5.0,
-          color: Colors.black.withOpacity(0.3),
+          color: Colors.black.withValues(alpha: 0.3),
         ),
       ],
     ),
@@ -319,7 +319,7 @@ Widget containerBottomWithShadowTopType3Widget({required Widget child}) {
         BoxShadow(
           offset: const Offset(0.0, -5.0),
           blurRadius: 4.0,
-          color: Colors.black.withOpacity(0.3),
+          color: Colors.black.withValues(alpha: 0.3),
         ),
       ],
     ),

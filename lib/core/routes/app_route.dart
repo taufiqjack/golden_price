@@ -10,34 +10,34 @@ class Go {
   static GlobalKey<NavigatorState> shellNavigatorKey =
       GlobalKey<NavigatorState>();
 
-  static get currentContext {
+  static BuildContext? get currentContext {
     return navigatorKey.currentContext;
   }
 
-  static to(Widget page) async {
+  static Future<void> to(Widget page) async {
     await navigatorKey.currentState?.push(
       MaterialPageRoute(builder: (context) => page),
     );
   }
 
-  static toTransition(
+  static Future<void> toTransition(
     Widget page,
   ) async {
     await navigatorKey.currentState!
         .push(PageTransition(child: page, type: PageTransitionType.fade));
   }
 
-  static back() {
+  static void back() {
     // navigatorKey.currentState!.pop(currentContext);
     Navigator.pop(globalContext);
   }
 
-  static close() {
+  static void close() {
     // navigatorKey.currentState!.pop(currentContext);
     Navigator.of(globalContext).pop(true);
   }
 
-  static offAll(page) {
+  static void offAll(page) {
     navigatorKey.currentState?.pushAndRemoveUntil(
       MaterialPageRoute(builder: (context) => page),
       (Route<dynamic> route) => false,
@@ -45,10 +45,10 @@ class Go {
   }
 
   static double get width {
-    return MediaQuery.of(currentContext).size.width;
+    return MediaQuery.of(currentContext!).size.width;
   }
 
   static double get height {
-    return MediaQuery.of(currentContext).size.width;
+    return MediaQuery.of(currentContext!).size.width;
   }
 }

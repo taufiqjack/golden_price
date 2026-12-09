@@ -29,7 +29,7 @@ class _NoConnectionViewState extends State<NoConnectionView> {
         children: [
           CircleAvatar(
               radius: 70,
-              backgroundColor: red.withOpacity(0.1),
+              backgroundColor: red.withValues(alpha: 0.1),
               child: Image.asset(
                 height: 100,
                 'assets/images/no_internet.png',

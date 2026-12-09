@@ -83,7 +83,7 @@ class DashboardController extends State<DashboardView>
   GoldPriceCubit goldPricesModel = GoldPriceCubit();
   CurrencyCubit currencyCubit = CurrencyCubit();
 
-  refresh() async {
+  Future<void> refresh() async {
     context.read<IhsgCubit>().getIhsg();
     context.read<UsdIdrCubit>().getIhsg();
     context.read<GoldHistoryCubit>().getHistory();
