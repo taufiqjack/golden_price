@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:golden_price/core/constants/color_customs.dart';
 import 'package:golden_price/core/extensions/money_extension.dart';
 import 'package:golden_price/core/models/currency_model/currency_model.dart';

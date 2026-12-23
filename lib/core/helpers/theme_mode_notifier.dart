@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:golden_price/core/constants/cons.dart';
 
 /// App-wide theme mode, persisted in SharedPreferences.

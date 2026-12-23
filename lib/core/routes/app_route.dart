@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:page_transition/page_transition.dart';
 
 BuildContext get globalContext {
@@ -37,7 +37,7 @@ class Go {
     Navigator.of(globalContext).pop(true);
   }
 
-  static void offAll(page) {
+  static void offAll(dynamic page) {
     navigatorKey.currentState?.pushAndRemoveUntil(
       MaterialPageRoute(builder: (context) => page),
       (Route<dynamic> route) => false,

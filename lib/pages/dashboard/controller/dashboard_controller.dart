@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:golden_price/core/bloc/cubits/gold_history_cubit/gold_history_cubit.dart';
 import 'package:golden_price/core/ads/native_ads.dart';

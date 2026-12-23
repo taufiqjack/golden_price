@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const white = Color(0xFFFFFFFF);
 const colorPrimary = Color(0xFF45CF8C);

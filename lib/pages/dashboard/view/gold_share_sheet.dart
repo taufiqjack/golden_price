@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:golden_price/core/components/asset_path.dart';
 import 'package:golden_price/core/constants/color_customs.dart';
 import 'package:golden_price/core/extensions/date_extension.dart';

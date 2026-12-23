@@ -39,7 +39,7 @@ class RestContract {
     );
   }
 
-  Future<Response> getCurrUSID(date) async {
+  Future<Response> getCurrUSID(dynamic date) async {
     return await _dio2.get('$currency$date$usd');
   }
 

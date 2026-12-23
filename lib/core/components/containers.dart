@@ -1,6 +1,6 @@
 import 'package:awesome_dialog_plus/awesome_dialog_plus.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:golden_price/core/constants/color_customs.dart';
 import 'package:golden_price/core/routes/app_route.dart';
 import 'package:golden_price/widgets/common_text.dart';
@@ -87,7 +87,8 @@ void showErrorDialog({
   Alert(
       context: context,
       type: AlertType.error,
-      style: AlertStyle(descStyle: TextStyle(color: colorRed.withValues(alpha: 0.8))),
+      style: AlertStyle(
+          descStyle: TextStyle(color: colorRed.withValues(alpha: 0.8))),
       desc: message,
       buttons: [
         DialogButton(
@@ -330,86 +331,90 @@ Widget containerBottomWithShadowTopType3Widget({required Widget child}) {
 }
 
 extension PaddedWidget on Widget {
-  Widget topPadded4([final value = const EdgeInsets.only(top: 4)]) => Padding(
+  Widget topPadded4([dynamic value = const EdgeInsets.only(top: 4)]) => Padding(
         padding: value,
         child: this,
       );
 
-  Widget topPadded12([final value = const EdgeInsets.only(top: 12)]) => Padding(
-        padding: value,
-        child: this,
-      );
-
-  Widget topPadded16([final value = const EdgeInsets.only(top: 16)]) => Padding(
-        padding: value,
-        child: this,
-      );
-
-  Widget topPadded20([final value = const EdgeInsets.only(top: 20)]) => Padding(
-        padding: value,
-        child: this,
-      );
-
-  Widget topPadded30([final value = const EdgeInsets.only(top: 30)]) => Padding(
-        padding: value,
-        child: this,
-      );
-
-  Widget bottomPadded24([final value = const EdgeInsets.only(bottom: 24)]) =>
+  Widget topPadded12([dynamic value = const EdgeInsets.only(top: 12)]) =>
       Padding(
         padding: value,
         child: this,
       );
 
-  Widget bottomPadded20([final value = const EdgeInsets.only(bottom: 20)]) =>
+  Widget topPadded16([dynamic value = const EdgeInsets.only(top: 16)]) =>
       Padding(
         padding: value,
         child: this,
       );
 
-  Widget bottomPadded16([final value = const EdgeInsets.only(bottom: 16)]) =>
+  Widget topPadded20([dynamic value = const EdgeInsets.only(top: 20)]) =>
       Padding(
         padding: value,
         child: this,
       );
 
-  Widget bottomPadded12([final value = const EdgeInsets.only(bottom: 12)]) =>
+  Widget topPadded30([dynamic value = const EdgeInsets.only(top: 30)]) =>
       Padding(
         padding: value,
         child: this,
       );
 
-  Widget bottomPadded8([final value = const EdgeInsets.only(bottom: 8)]) =>
+  Widget bottomPadded24([dynamic value = const EdgeInsets.only(bottom: 24)]) =>
       Padding(
         padding: value,
         child: this,
       );
 
-  Widget bottomPadded4([final value = const EdgeInsets.only(bottom: 4)]) =>
+  Widget bottomPadded20([dynamic value = const EdgeInsets.only(bottom: 20)]) =>
       Padding(
         padding: value,
         child: this,
       );
 
-  Widget bottomPadded6([final value = const EdgeInsets.only(bottom: 6)]) =>
+  Widget bottomPadded16([dynamic value = const EdgeInsets.only(bottom: 16)]) =>
       Padding(
         padding: value,
         child: this,
       );
 
-  Widget bottomPadded2([final value = const EdgeInsets.only(bottom: 2)]) =>
+  Widget bottomPadded12([dynamic value = const EdgeInsets.only(bottom: 12)]) =>
       Padding(
         padding: value,
         child: this,
       );
 
-  Widget padded16([final value = const EdgeInsets.all(16)]) => Padding(
+  Widget bottomPadded8([dynamic value = const EdgeInsets.only(bottom: 8)]) =>
+      Padding(
+        padding: value,
+        child: this,
+      );
+
+  Widget bottomPadded4([dynamic value = const EdgeInsets.only(bottom: 4)]) =>
+      Padding(
+        padding: value,
+        child: this,
+      );
+
+  Widget bottomPadded6([dynamic value = const EdgeInsets.only(bottom: 6)]) =>
+      Padding(
+        padding: value,
+        child: this,
+      );
+
+  Widget bottomPadded2([dynamic value = const EdgeInsets.only(bottom: 2)]) =>
+      Padding(
+        padding: value,
+        child: this,
+      );
+
+  Widget padded16([dynamic value = const EdgeInsets.all(16)]) => Padding(
         padding: value,
         child: this,
       );
 
   Widget verticalpadded16([
-    final value = const EdgeInsets.symmetric(vertical: 16),
+    dynamic value = const EdgeInsets.symmetric(vertical: 16),
   ]) =>
       Padding(
         padding: value,
@@ -417,7 +422,7 @@ extension PaddedWidget on Widget {
       );
 
   Widget horizontalpadded16([
-    final value = const EdgeInsets.symmetric(horizontal: 16),
+    dynamic value = const EdgeInsets.symmetric(horizontal: 16),
   ]) =>
       Padding(
         padding: value,
@@ -425,7 +430,7 @@ extension PaddedWidget on Widget {
       );
 
   Widget withoutTopPadded16(
-          [final value = const EdgeInsets.only(
+          [dynamic value = const EdgeInsets.only(
             bottom: 16,
             left: 16,
             right: 16,
@@ -435,94 +440,96 @@ extension PaddedWidget on Widget {
         child: this,
       );
 
-  Widget padded8([final value = const EdgeInsets.all(8)]) => Padding(
+  Widget padded8([dynamic value = const EdgeInsets.all(8)]) => Padding(
         padding: value,
         child: this,
       );
 
-  Widget leftPadded16([final value = const EdgeInsets.only(left: 16)]) =>
+  Widget leftPadded16([dynamic value = const EdgeInsets.only(left: 16)]) =>
       Padding(
         padding: value,
         child: this,
       );
 
-  Widget leftPadded14([final value = const EdgeInsets.only(left: 14)]) =>
+  Widget leftPadded14([dynamic value = const EdgeInsets.only(left: 14)]) =>
       Padding(
         padding: value,
         child: this,
       );
 
-  Widget leftPadded8([final value = const EdgeInsets.only(left: 8)]) => Padding(
-        padding: value,
-        child: this,
-      );
-
-  Widget leftPadded4([final value = const EdgeInsets.only(left: 4)]) => Padding(
-        padding: value,
-        child: this,
-      );
-
-  Widget rightPadded14([final value = const EdgeInsets.only(right: 14)]) =>
+  Widget leftPadded8([dynamic value = const EdgeInsets.only(left: 8)]) =>
       Padding(
         padding: value,
         child: this,
       );
 
-  Widget rightPadded12([final value = const EdgeInsets.only(right: 12)]) =>
+  Widget leftPadded4([dynamic value = const EdgeInsets.only(left: 4)]) =>
       Padding(
         padding: value,
         child: this,
       );
 
-  Widget rightPadded20([final value = const EdgeInsets.only(right: 20)]) =>
+  Widget rightPadded14([dynamic value = const EdgeInsets.only(right: 14)]) =>
       Padding(
         padding: value,
         child: this,
       );
 
-  Widget rightPadded16([final value = const EdgeInsets.only(right: 16)]) =>
+  Widget rightPadded12([dynamic value = const EdgeInsets.only(right: 12)]) =>
       Padding(
         padding: value,
         child: this,
       );
 
-  Widget rightPadded10([final value = const EdgeInsets.only(right: 10)]) =>
+  Widget rightPadded20([dynamic value = const EdgeInsets.only(right: 20)]) =>
       Padding(
         padding: value,
         child: this,
       );
 
-  Widget rightPadded8([final value = const EdgeInsets.only(right: 8)]) =>
+  Widget rightPadded16([dynamic value = const EdgeInsets.only(right: 16)]) =>
       Padding(
         padding: value,
         child: this,
       );
 
-  Widget rightPadded6([final value = const EdgeInsets.only(right: 6)]) =>
+  Widget rightPadded10([dynamic value = const EdgeInsets.only(right: 10)]) =>
       Padding(
         padding: value,
         child: this,
       );
 
-  Widget rightPadded4([final value = const EdgeInsets.only(right: 4)]) =>
+  Widget rightPadded8([dynamic value = const EdgeInsets.only(right: 8)]) =>
+      Padding(
+        padding: value,
+        child: this,
+      );
+
+  Widget rightPadded6([dynamic value = const EdgeInsets.only(right: 6)]) =>
+      Padding(
+        padding: value,
+        child: this,
+      );
+
+  Widget rightPadded4([dynamic value = const EdgeInsets.only(right: 4)]) =>
       Padding(
         padding: value,
         child: this,
       );
 
   Widget sliderPadded20(
-          [final value = const EdgeInsets.only(right: 20, left: 20)]) =>
+          [dynamic value = const EdgeInsets.only(right: 20, left: 20)]) =>
       Padding(
         padding: value,
         child: this,
       );
 
-  Widget padded([final value = 16]) => Padding(
+  Widget padded([dynamic value = 16]) => Padding(
         padding: EdgeInsets.all(value.toDouble()),
         child: this,
       );
 
-  Widget paddedWithoutBottom([final value = 16]) => Padding(
+  Widget paddedWithoutBottom([dynamic value = 16]) => Padding(
         padding: EdgeInsets.only(
           left: value.toDouble(),
           right: value.toDouble(),
@@ -542,32 +549,32 @@ extension PaddedWidget on Widget {
         child: this,
       );
 
-  Widget topPadded([final value = 16]) => Padding(
+  Widget topPadded([dynamic value = 16]) => Padding(
         padding: EdgeInsets.only(top: value.toDouble()),
         child: this,
       );
 
-  Widget bottomPadded([final value = 16]) => Padding(
+  Widget bottomPadded([dynamic value = 16]) => Padding(
         padding: EdgeInsets.only(bottom: value.toDouble()),
         child: this,
       );
 
-  Widget rightPadded([final value = 16]) => Padding(
+  Widget rightPadded([dynamic value = 16]) => Padding(
         padding: EdgeInsets.only(right: value.toDouble()),
         child: this,
       );
 
-  Widget leftPadded([final value = 16]) => Padding(
+  Widget leftPadded([dynamic value = 16]) => Padding(
         padding: EdgeInsets.only(left: value.toDouble()),
         child: this,
       );
 
-  Widget horizontalPadded([final value = 16]) => Padding(
+  Widget horizontalPadded([dynamic value = 16]) => Padding(
         padding: EdgeInsets.symmetric(horizontal: value.toDouble()),
         child: this,
       );
 
-  Widget verticalPadded([final value = 16]) => Padding(
+  Widget verticalPadded([dynamic value = 16]) => Padding(
         padding: EdgeInsets.symmetric(vertical: value.toDouble()),
         child: this,
       );

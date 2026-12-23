@@ -1,11 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:golden_price/core/components/containers.dart';
 import 'package:golden_price/core/constants/color_customs.dart';
 import 'package:golden_price/widgets/common_text.dart';
 
-void toast(ctx, String text) async {
+void toast(BuildContext ctx, String text) async {
   FToast fToast = FToast();
   fToast.init(ctx);
   fToast.showToast(
@@ -21,7 +21,7 @@ void toast(ctx, String text) async {
   ));
 }
 
-Future showError(ctx, String text) async {
+Future showError(BuildContext ctx, String text) async {
   FToast fToast = FToast();
   fToast.init(ctx);
   fToast.showToast(
@@ -43,7 +43,7 @@ Future showError(ctx, String text) async {
   );
 }
 
-Future showSuccess(ctx, String text) async {
+Future showSuccess(BuildContext ctx, String text) async {
   FToast fToast = FToast();
   fToast.init(ctx);
   fToast.showToast(
@@ -65,7 +65,7 @@ Future showSuccess(ctx, String text) async {
   );
 }
 
-Future showWarning(ctx, String text) async {
+Future showWarning(BuildContext ctx, String text) async {
   FToast fToast = FToast();
   fToast.init(ctx);
   fToast.showToast(
@@ -96,7 +96,7 @@ Future toastBasic(String text) async {
   );
 }
 
-Future showWarningCenter(ctx, String text) async {
+Future showWarningCenter(BuildContext ctx, String text) async {
   FToast fToast = FToast();
   fToast.init(ctx);
   fToast.showToast(
@@ -118,7 +118,7 @@ Future showWarningCenter(ctx, String text) async {
   );
 }
 
-Future showWarningBottom(ctx, String text) async {
+Future showWarningBottom(BuildContext ctx, String text) async {
   FToast fToast = FToast();
   fToast.init(ctx);
   fToast.showToast(
@@ -198,7 +198,7 @@ Widget _toastContentButton(
   );
 }
 
-Future showErrorBottom(ctx, String text) async {
+Future showErrorBottom(BuildContext ctx, String text) async {
   FToast fToast = FToast();
   fToast.init(ctx);
   fToast.showToast(
@@ -219,7 +219,7 @@ Future showErrorBottom(ctx, String text) async {
   );
 }
 
-Future showSuccessBottom(ctx, String text) async {
+Future showSuccessBottom(BuildContext ctx, String text) async {
   FToast fToast = FToast();
   fToast.init(ctx);
   fToast.showToast(
@@ -240,7 +240,7 @@ Future showSuccessBottom(ctx, String text) async {
   );
 }
 
-Future showSuccessBtn(ctx, String text, Function()? onTap) async {
+Future showSuccessBtn(BuildContext ctx, String text, Function()? onTap) async {
   FToast fToast = FToast();
   fToast.init(ctx);
   fToast.showToast(
