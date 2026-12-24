@@ -114,7 +114,13 @@ class MyApp extends StatelessWidget {
           themeMode: themeMode,
           home: DashboardView(),
           debugShowCheckedModeBanner: false,
-          localizationsDelegates: context.localizationDelegates,
+          localizationsDelegates: [
+            ...context.localizationDelegates,
+            // MaterialApp comes from material_ui, whose Material/Cupertino
+            // localization types differ from flutter_localizations' ones
+            // that easy_localization registers.
+            ...GlobalMaterialLocalizations.delegates,
+          ],
           supportedLocales: context.supportedLocales,
           locale: context.locale,
           navigatorKey: alice.getNavigatorKey(),
